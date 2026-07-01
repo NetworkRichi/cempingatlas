@@ -18,12 +18,12 @@ type Camping = {
 export default function Home() {
   const campings = campingsData as Camping[];
 
-  const [activeId, setActiveId] = useState<number | null>(null);
   const [activeCamping, setActiveCamping] = useState<Camping | null>(null);
 
   return (
     <main className="flex h-screen bg-slate-900">
 
+      {/* MAP */}
       <div className="flex-1">
         <Map
           campings={campings}
@@ -31,14 +31,13 @@ export default function Home() {
         />
       </div>
 
+      {/* SIDEBAR */}
       <Sidebar
         campings={campings}
-        activeId={activeId}
-        setActiveId={setActiveId}
-        onSelect={(c) => setActiveCamping(c)}
+        activeCamping={activeCamping}
+        setActiveCamping={setActiveCamping}
       />
 
     </main>
   );
 }
-

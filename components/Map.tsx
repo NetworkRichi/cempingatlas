@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
@@ -19,6 +21,7 @@ export default function Map({
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<mapboxgl.Map | null>(null);
 
+  // MAP INIT
   useEffect(() => {
     if (!mapRef.current) return;
 
@@ -33,6 +36,7 @@ export default function Map({
 
     map.addControl(new mapboxgl.NavigationControl());
 
+    // MARKEREK
     campings.forEach((c) => {
       new mapboxgl.Marker()
         .setLngLat([c.lng, c.lat])
@@ -44,6 +48,7 @@ export default function Map({
     return () => map.remove();
   }, []);
 
+  // FLYTO HA KATTINTAS VAN
   useEffect(() => {
     if (!mapInstance.current || !activeCamping) return;
 

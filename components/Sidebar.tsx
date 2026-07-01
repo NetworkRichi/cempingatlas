@@ -1,3 +1,5 @@
+"use client";
+
 import CampingCard from "./CampingCard";
 
 type Camping = {
@@ -11,23 +13,20 @@ type Camping = {
 
 export default function Sidebar({
   campings,
-  activeId,
-  setActiveId,
-  onSelect,
+  activeCamping,
+  setActiveCamping,
 }: {
   campings: Camping[];
-  activeId: number | null;
-  setActiveId: (id: number) => void;
-  onSelect: (c: Camping) => void;
+  activeCamping: Camping | null;
+  setActiveCamping: (c: Camping) => void;
 }) {
   return (
     <div className="w-[380px] bg-slate-800 border-l border-slate-700 flex flex-col">
-      
-      {/* kereső (később bővítjük) */}
+
       <div className="p-4 border-b border-slate-700">
         <input
           placeholder="Kemping keresés..."
-          className="w-full p-3 rounded bg-slate-700 text-white outline-none"
+          className="w-full p-3 rounded bg-slate-700 text-white"
         />
       </div>
 
@@ -36,11 +35,8 @@ export default function Sidebar({
           <CampingCard
             key={c.id}
             camping={c}
-            active={activeId === c.id}
-            onClick={() => {
-              setActiveId(c.id);
-              onSelect(c);
-            }}
+            active={activeCamping?.id === c.id}
+            onClick={() => setActiveCamping(c)}
           />
         ))}
       </div>
