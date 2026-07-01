@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "name": "Balatonfüredi Prémium Kemping",
+    "type": "camping",
+    "description": "Közvetlen vízparti kemping.",
+    "lat": 46.9522,
+    "lng": 17.8921
+  },
+  {
+    "id": 2,
+    "name": "Dunakanyar Stellplatz",
+    "type": "stellplatz",
+    "description": "Lakóautó parkoló szolgáltatásokkal.",
+    "lat": 47.7845,
+    "lng": 18.9652
+  },
+  {
+    "id": 3,
+    "name": "Mátrai Nomád Vadkemping",
+    "type": "wild",
+    "description": "Erdei tisztás nomád táborozáshoz.",
+    "lat": 47.8825,
+    "lng": 19.9345
+  }
+]
+
